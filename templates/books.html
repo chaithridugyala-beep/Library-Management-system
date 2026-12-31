@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books | Libra</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <div>
+                <h2>Libra</h2>
+                <p>Library Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+       <nav>
+    <a href="/">🏠 Dashboard</a>
+    <a href="/books">📖 Books</a>
+    <a href="/students">👥 Students</a>
+    <a href="/issue_book">📤 Issue Books</a>
+    <a href="/issued_books">📥 Return Books</a>
+    <a href="/issued_books">📋 Records</a>
+</nav>
+
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Books Collection</h1>
+                <p>Manage all books in your library.</p>
+            </div>
+
+            <a href="/add_book" class="primary-btn" style="text-decoration:none;">
+                + Add New Book
+            </a>
+        </header>
+
+        <section class="content-card">
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for book in books %}
+                        <tr>
+                            <td>{{ book.id }}</td>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.category }}</td>
+                            <td>{{ book.quantity }}</td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="5" style="text-align:center;">
+                                No books added yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

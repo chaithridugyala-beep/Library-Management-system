@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <div><h2>Libra</h2><p>Library Management</p></div>
+        </div>
+        <p class="menu-title">MAIN MENU</p>
+        <nav>
+            <a href="/">🏠 Dashboard</a>
+            <a href="/books">📖 Books</a>
+            <a href="/students">👥 Students</a>
+            <a href="/issue_book" class="active">📤 Issue Books</a>
+            <a href="/issued_books">📥 Return Books</a>
+            <a href="/issued_books">📋 Records</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><h1>Issue Book</h1><p>Assign a book to a student.</p></div>
+        </header>
+        <section class="content-card">
+            <form method="POST" action="/issue_book" style="display:flex;flex-direction:column;gap:12px;max-width:400px;">
+                <label>Select Book</label>
+                <select name="book_id" required>
+                    <option value="">-- Choose a Book --</option>
+                    {% for book in books %}
+                    <option value="{{ book.id }}">{{ book.title }} ({{ book.quantity }} available)</option>
+                    {% endfor %}
+                </select>
+                <label>Select Student</label>
+                <select name="student_id" required>
+                    <option value="">-- Choose a Student --</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">{{ student.name }} ({{ student.roll_number }})</option>
+                    {% endfor %}
+                </select>
+                <label>Issue Date</label>
+                <input type="date" name="issue_date" value="{{ today }}" required>
+                <label>Due Date</label>
+                <input type="date" name="due_date" required>
+                <button type="submit" class="primary-btn">Issue Book</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

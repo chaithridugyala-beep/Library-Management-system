@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Issued Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <div><h2>Libra</h2><p>Library Management</p></div>
+        </div>
+        <p class="menu-title">MAIN MENU</p>
+        <nav>
+            <a href="/">🏠 Dashboard</a>
+            <a href="/books">📖 Books</a>
+            <a href="/students">👥 Students</a>
+            <a href="/issue_book">📤 Issue Books</a>
+            <a href="/issued_books" class="active">📥 Return Books</a>
+            <a href="/issued_books">📋 Records</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><h1>Issued & Returned Books</h1><p>Track and return borrowed books.</p></div>
+            <a href="/issue_book" class="primary-btn" style="text-decoration:none;">+ Issue Book</a>
+        </header>
+        <section class="content-card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Book</th><th>Student</th><th>Roll No</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for row in records %}
+                        <tr>
+                            <td>{{ row.id }}</td>
+                            <td>{{ row.title }}</td>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.roll_number }}</td>
+                            <td>{{ row.issue_date }}</td>
+                            <td>{{ row.due_date }}</td>
+                            <td>{{ row.return_date or '-' }}</td>
+                            <td><span class="badge {{ 'available' if row.status == 'Returned' else 'issued' }}">{{ row.status }}</span></td>
+                            <td>
+                                {% if row.status == 'Issued' %}
+                                    <a href="/return_book/{{ row.id }}">Mark Returned</a>
+                                {% else %}
+                                    Returned
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="9">No books issued yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

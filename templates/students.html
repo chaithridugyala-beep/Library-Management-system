@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <div><h2>Libra</h2><p>Library Management</p></div>
+        </div>
+        <p class="menu-title">MAIN MENU</p>
+        <nav>
+            <a href="/">🏠 Dashboard</a>
+            <a href="/books">📖 Books</a>
+            <a href="/students" class="active">👥 Students</a>
+            <a href="/issue_book">📤 Issue Books</a>
+            <a href="/issued_books">📥 Return Books</a>
+            <a href="/issued_books">📋 Records</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><h1>Students</h1><p>Manage registered students.</p></div>
+            <a href="/add_student" class="primary-btn" style="text-decoration:none;">+ Add Student</a>
+        </header>
+        <section class="content-card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Roll Number</th><th>Department</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.id }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.roll_number }}</td>
+                            <td>{{ student.department }}</td>
+                            <td><a href="/delete_student/{{ student.id }}" onclick="return confirm('Delete this student?')">Delete</a></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5">No students added yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <div>
+                <h2>Libra</h2>
+                <p>Library Management</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="/" class="active">🏠 Dashboard</a>
+            <a href="/books">📖 Books</a>
+            <a href="/students">👥 Students</a>
+            <a href="/issue_book">📤 Issue Books</a>
+            <a href="/issued_books">📥 Return Books</a>
+            <a href="/issued_books">📋 Records</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <p>Library Admin</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening in your library.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    🔍
+                    <input type="text" placeholder="Search books...">
+                </div>
+                <div class="profile-icon">A</div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📚</div>
+                <p>Total Books</p>
+                <h2>{{ total_books }}</h2>
+                <span>Books in library</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">📗</div>
+                <p>Available Books</p>
+                <h2>{{ available_books }}</h2>
+                <span>Ready to borrow</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">📤</div>
+                <p>Issued Books</p>
+                <h2>{{ issued_books }}</h2>
+                <span>Currently borrowed</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">👥</div>
+                <p>Total Students</p>
+                <h2>{{ total_students }}</h2>
+                <span>Registered members</span>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Recent Books</h2>
+                    <p>Recently added to your library</p>
+                </div>
+
+                <a href="/add_book" class="primary-btn" style="text-decoration: none;">+ Add New Book</a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Name</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Book ID</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for book in recent_books %}
+                        <tr>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.category }}</td>
+                            <td>BK{{ '%03d' % book.id }}</td>
+                            <td>
+                                {% if book.quantity > 0 %}
+                                    <span class="badge available">Available</span>
+                                {% else %}
+                                    <span class="badge issued">Out of Stock</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No books added yet. Click "+ Add New Book" to add your first book.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="content-card">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <a href="/add_book" style="text-decoration: none;"><button type="button">➕ Add Book</button></a>
+                    <a href="/add_student" style="text-decoration: none;"><button type="button">👤 Add Student</button></a>
+                    <a href="/issue_book" style="text-decoration: none;"><button type="button">📤 Issue Book</button></a>
+                    <a href="/issued_books" style="text-decoration: none;"><button type="button">📥 Return Book</button></a>
+                </div>
+            </div>
+
+            <div class="content-card activity-card">
+                <h2>Library Activity</h2>
+                <div class="activity-item">
+                    <span>📗</span>
+                    <div>
+                        <h4>Total Books</h4>
+                        <p>{{ total_books }} in catalog</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <span>📤</span>
+                    <div>
+                        <h4>Books Issued</h4>
+                        <p>{{ issued_books }} currently borrowed</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <span>👥</span>
+                    <div>
+                        <h4>Registered Students</h4>
+                        <p>{{ total_students }} active members</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
